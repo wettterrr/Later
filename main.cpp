@@ -1,8 +1,9 @@
 #include <SDL2/SDL.h>
 #include <stdio.h>
+#include "loadMedia.h"
 
 const int SCREEN_WIDTH = 650;
-const int SCREEN_HEIGHT =480;
+const int SCREEN_HEIGHT = 480;
 
 int main(void)
 {
@@ -28,7 +29,15 @@ int main(void)
         return 3;
     }
     SDL_FillRect(screen_surface, NULL, SDL_MapRGB(screen_surface->format, 50, 120, 200));
+    SDL_Surface* image = loadMedia();
+    if(image == NULL){
+        SDL_DestroyWindow(window);
+        SDL_Quit();
+        return 4;
+    }
+    SDL_BlitSurface(image, NULL, screen_surface, NULL);
     SDL_UpdateWindowSurface(window);
+
     SDL_Event event;
     bool running = true;
 
@@ -37,7 +46,6 @@ int main(void)
             if (event.type == SDL_QUIT || (event.type == SDL_KEYDOWN && event.key.keysym.sym == SDLK_ESCAPE)){
                     running = false;
             }
-
         }
     }
 }
