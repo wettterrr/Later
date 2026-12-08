@@ -29,7 +29,7 @@ int main(void)
         return 3;
     }
     SDL_FillRect(screen_surface, NULL, SDL_MapRGB(screen_surface->format, 50, 120, 200));
-    SDL_Surface* image = loadMedia();
+    SDL_Surface* image = loadMedia("image.bmp");
     if(image == NULL){
         SDL_DestroyWindow(window);
         SDL_Quit();
